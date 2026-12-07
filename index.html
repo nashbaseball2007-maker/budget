@@ -1,0 +1,73 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF"-8>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statement Budget Planner</title>
+    <Link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <!--External stylesheet-->
+    <link rel="stylesheet" href="style.css">
+   </head>
+   <body>
+      <header class="page-header">
+        <h1>Statement Budget Planner</h1>
+        <p> Your card statement closes on the 1st. Log purchases and which statement, and which due date, each one lands on. </p>
+      </header>
+
+      <main>
+        <!--Structure 1: text entry, number entry, data picker, dropdown, button-->
+        <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Add a purchase</h2>
+        <div class="form-grid">
+        <label>Description
+            <input type="text" id="desc" placeholder="Groceries, gas, concert tickets">
+        </label>
+        <label>Amount ($)
+            <input type="number" id="amount" min="0" step="0.01" placeholder="0.00"
+        </label>
+        <label>Date
+            <input type="date" id="date">
+        </label>
+        <label>Category
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Bills">Bills</option>
+                <option value="Fun">Fun</option>
+                <option value="Other">Other</option>
+            </select>
+           </label> 
+        </div>
+        <button id="add-btn" type="button">Add Purchase</button>
+        <p id="message" class="message" role="status"></p>
+   </section>
+
+    <!-- STRUCTURE 2; budget limit and live summary -->
+    <section class="panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Statements</h2>
+        <label class="inline-label">Budget per statement ($)
+        <input type="number" id="budget" min= "0" step="10" value="500">
+        </label>
+        <div id="summary" class="summary"></div>
+    </section>
+
+    <!-- STRUCTURE 3: clickable filter tab, STRUCTURE 4 : Expense list with delete buttons--->
+    <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Purchases</h2>
+        <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="All" type="button">All</button>
+        <button class="tab" data-filter="Food" type="button">Food</button>
+        <button class="tab" data-filter="Bills" type="button">Bills</button>
+        <button class="tab" data-filter="Fun" type="button">Fun</button>
+        <button class="tab" data-filter="Other" type="button">Other</button>
+        </div>
+        <ul id="expense-list" class="expense-list"></ul>
+        <p id="list-total" class="list-total"></p>
+      </section>
+    </main>
+
+    <!-- External Javascript-->
+
+    <script src="script.js"></script>
+    </body>
+    </html>
